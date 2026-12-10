@@ -1,0 +1,728 @@
+/* QuoteSnap v1.2.1 — Frontend & Studio Modal Styles */
+:root {
+	--qs-accent: #30343A;
+	--qs-radius: 16px;
+	--qs-transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* High-specificity reset to defeat Astra / Kadence / Gutenberg default blockquote rules */
+blockquote.qs-blockquote,
+.wp-block-quote.qs-blockquote,
+.entry-content blockquote.qs-blockquote {
+	position: relative !important;
+	width: 100% !important;
+	max-width: 680px !important;
+	margin: 2.25rem auto !important;
+	padding: 2rem 2.25rem 1.35rem !important;
+	border-radius: var(--qs-radius) !important;
+	font-style: normal !important;
+	box-sizing: border-box !important;
+	text-align: left !important;
+	overflow: visible !important;
+	transition: box-shadow var(--qs-transition), transform var(--qs-transition), border-color var(--qs-transition) !important;
+}
+
+/* Card Width Modes */
+blockquote.qs-blockquote.qs-width-compact,
+.wp-block-quote.qs-blockquote.qs-width-compact,
+.entry-content blockquote.qs-blockquote.qs-width-compact {
+	max-width: 540px !important;
+}
+
+blockquote.qs-blockquote.qs-width-balanced,
+.wp-block-quote.qs-blockquote.qs-width-balanced,
+.entry-content blockquote.qs-blockquote.qs-width-balanced {
+	max-width: 680px !important;
+}
+
+blockquote.qs-blockquote.qs-width-wide,
+.wp-block-quote.qs-blockquote.qs-width-wide,
+.entry-content blockquote.qs-blockquote.qs-width-wide {
+	max-width: 840px !important;
+}
+
+blockquote.qs-blockquote.qs-width-full,
+.wp-block-quote.qs-blockquote.qs-width-full,
+.entry-content blockquote.qs-blockquote.qs-width-full {
+	max-width: 100% !important;
+}
+
+/* Card Alignment Modes */
+blockquote.qs-blockquote.qs-align-center,
+.wp-block-quote.qs-blockquote.qs-align-center,
+.entry-content blockquote.qs-blockquote.qs-align-center {
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+blockquote.qs-blockquote.qs-align-left,
+.wp-block-quote.qs-blockquote.qs-align-left,
+.entry-content blockquote.qs-blockquote.qs-align-left {
+	margin-left: 0 !important;
+	margin-right: auto !important;
+}
+
+blockquote.qs-blockquote::before,
+blockquote.qs-blockquote::after,
+.wp-block-quote.qs-blockquote::before,
+.wp-block-quote.qs-blockquote::after {
+	content: none !important;
+	display: none !important;
+}
+
+/* Subtle decorative opening quote glyph */
+.qs-quote-mark {
+	display: block;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 3.4rem;
+	line-height: 0.75;
+	color: var(--qs-accent);
+	opacity: 0.26;
+	margin-bottom: 0.5rem;
+	user-select: none;
+	pointer-events: none;
+}
+
+.qs-quote-body {
+	max-width: 62ch;
+}
+
+blockquote.qs-blockquote .qs-quote-body p {
+	margin: 0 0 0.8rem !important;
+	font-size: clamp(1.16rem, 2vw, 1.38rem) !important;
+	line-height: 1.62 !important;
+	letter-spacing: -0.012em !important;
+	font-weight: 400 !important;
+	color: inherit !important;
+}
+
+blockquote.qs-blockquote.qs-typo-serif .qs-quote-body p {
+	font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Cambria, serif !important;
+}
+
+blockquote.qs-blockquote .qs-quote-body p:last-of-type {
+	margin-bottom: 0 !important;
+}
+
+blockquote.qs-blockquote .qs-quote-body cite {
+	display: block !important;
+	margin-top: 0.95rem !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+	font-size: 0.875rem !important;
+	font-style: normal !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.01em !important;
+	opacity: 0.7 !important;
+	color: inherit !important;
+}
+
+blockquote.qs-blockquote .qs-quote-body cite::before {
+	content: "— ";
+}
+
+/* =========================================================
+   PRESET 1: Minimal Editorial (Warm Ivory + crisp left bar)
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-editorial {
+	background: #F5F1E9 !important;
+	color: #24272B !important;
+	border: 1px solid rgba(48, 52, 58, 0.1) !important;
+	border-left: 4px solid var(--qs-accent) !important;
+	box-shadow: 0 2px 12px -4px rgba(48, 52, 58, 0.06) !important;
+}
+
+/* =========================================================
+   PRESET 2: Soft Elevated Card
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-card {
+	background: #FFFFFF !important;
+	color: #1F2328 !important;
+	border: 1px solid rgba(16, 24, 40, 0.08) !important;
+	box-shadow: 0 12px 32px -12px rgba(16, 24, 40, 0.12) !important;
+}
+
+/* =========================================================
+   PRESET 3: Dark Obsidian
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-obsidian {
+	background: #181A1F !important;
+	color: #F3F4F6 !important;
+	border: 1px solid rgba(255, 255, 255, 0.09) !important;
+	border-left: 4px solid var(--qs-accent) !important;
+	box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45) !important;
+}
+
+blockquote.qs-blockquote.qs-preset-obsidian .qs-quote-mark {
+	opacity: 0.45;
+}
+
+/* =========================================================
+   PRESET 4: Soft Frost Glass
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-glass {
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(242, 245, 249, 0.65)) !important;
+	backdrop-filter: blur(12px) !important;
+	-webkit-backdrop-filter: blur(12px) !important;
+	color: #1F2328 !important;
+	border: 1px solid rgba(48, 52, 58, 0.12) !important;
+	box-shadow: 0 8px 26px -10px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* =========================================================
+   PRESET 5: Creative Studio (Indie Design / Tactile Dot-Grid)
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-creative {
+	background-color: #FAF8F4 !important;
+	background-image: radial-gradient(rgba(48, 52, 58, 0.11) 1px, transparent 1px) !important;
+	background-size: 18px 18px !important;
+	color: #1B1D21 !important;
+	border: 2px solid #1B1D21 !important;
+	border-radius: 14px !important;
+	box-shadow: 6px 6px 0 0 var(--qs-accent) !important;
+	padding: 2.15rem 2.3rem 1.45rem !important;
+}
+
+blockquote.qs-blockquote.qs-preset-creative:hover {
+	transform: translate(-2px, -2px) !important;
+	box-shadow: 8px 8px 0 0 var(--qs-accent) !important;
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-quote-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: var(--qs-accent);
+	color: #FFFFFF;
+	opacity: 1;
+	font-size: 2rem;
+	line-height: 1;
+	padding-top: 10px;
+	margin-bottom: 1rem;
+	box-sizing: border-box;
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-quote-body p {
+	font-size: clamp(1.18rem, 2.1vw, 1.42rem) !important;
+	font-weight: 500 !important;
+	letter-spacing: -0.02em !important;
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-toolbar {
+	border-top: 1.5px dashed rgba(27, 29, 33, 0.2);
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-btn,
+blockquote.qs-blockquote.qs-preset-creative .qs-icon-btn {
+	border: 1.5px solid #1B1D21;
+	background: #FFFFFF;
+	color: #1B1D21;
+	border-radius: 10px;
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-btn-soft {
+	background: #FAF8F4;
+}
+
+blockquote.qs-blockquote.qs-preset-creative .qs-btn:hover,
+blockquote.qs-blockquote.qs-preset-creative .qs-icon-btn:hover {
+	background: var(--qs-accent);
+	color: #FFFFFF;
+	border-color: #1B1D21;
+	box-shadow: 2px 2px 0 0 #1B1D21;
+}
+
+/* =========================================================
+   PRESET 6: Retro Typewriter (Archival Manuscript Card)
+   ========================================================= */
+blockquote.qs-blockquote.qs-preset-typewriter {
+	background-color: #FCF9F0 !important;
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0px,
+		transparent 31px,
+		rgba(48, 52, 58, 0.055) 31px,
+		rgba(48, 52, 58, 0.055) 32px
+	) !important;
+	color: #24211E !important;
+	border: 1px solid #D8D1C0 !important;
+	border-top: 3px double #8F8776 !important;
+	border-bottom: 3px double #8F8776 !important;
+	border-radius: 4px !important;
+	box-shadow: 0 6px 20px -10px rgba(36, 33, 30, 0.16) !important;
+	padding: 2rem 2.25rem 1.35rem !important;
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-mark {
+	font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--qs-accent);
+	opacity: 0.72;
+	margin-bottom: 0.9rem;
+	line-height: 1;
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-mark::after {
+	content: " EXCERPT // ARCHIVE";
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-body p {
+	font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace !important;
+	font-size: clamp(0.98rem, 1.65vw, 1.14rem) !important;
+	line-height: 1.78 !important;
+	letter-spacing: -0.01em !important;
+	color: #24211E !important;
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-body p:last-of-type::after {
+	content: "";
+	display: inline-block;
+	width: 2px;
+	height: 1.05em;
+	margin-left: 4px;
+	vertical-align: -0.15em;
+	background: var(--qs-accent);
+	animation: qs-caret-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes qs-caret-blink {
+	0%, 49% { opacity: 1; }
+	50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-body p:last-of-type::after {
+		animation: none;
+		opacity: 0.55;
+	}
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-quote-body cite {
+	font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace !important;
+	font-size: 0.8rem !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.08em !important;
+	opacity: 0.68 !important;
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-toolbar {
+	border-top: 1px dashed rgba(36, 33, 30, 0.24);
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-btn,
+blockquote.qs-blockquote.qs-preset-typewriter .qs-icon-btn {
+	font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+	font-size: 0.76rem;
+	letter-spacing: 0.02em;
+	border-radius: 3px;
+	border: 1px solid rgba(36, 33, 30, 0.28);
+	background: rgba(255, 255, 255, 0.55);
+}
+
+blockquote.qs-blockquote.qs-preset-typewriter .qs-btn:hover,
+blockquote.qs-blockquote.qs-preset-typewriter .qs-icon-btn:hover {
+	background: #24211E;
+	color: #FCF9F0;
+	border-color: #24211E;
+}
+
+/* =========================================================
+   CALM ACTION TOOLBAR & MICRO-INTERACTIONS
+   ========================================================= */
+.qs-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	margin-top: 1.5rem;
+	padding-top: 1.05rem;
+	border-top: 1px solid rgba(127, 127, 127, 0.15);
+}
+
+.qs-toolbar-left,
+.qs-toolbar-right {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.qs-btn,
+.qs-icon-btn {
+	position: relative;
+	appearance: none;
+	-webkit-appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	border-radius: 999px;
+	transition: background var(--qs-transition), color var(--qs-transition), border-color var(--qs-transition), transform var(--qs-transition), box-shadow var(--qs-transition);
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.qs-btn {
+	padding: 0.5rem 0.92rem;
+	background: transparent;
+	color: inherit;
+	border: 1px solid rgba(127, 127, 127, 0.24);
+}
+
+.qs-btn:hover {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(127, 127, 127, 0.36);
+	transform: translateY(-1px);
+}
+
+.qs-btn-soft {
+	background: rgba(127, 127, 127, 0.11);
+	border-color: rgba(127, 127, 127, 0.16);
+}
+
+.qs-btn-soft:hover {
+	background: var(--qs-accent);
+	color: #FFFFFF;
+	border-color: var(--qs-accent);
+}
+
+.qs-btn.qs-is-done {
+	background: #2E7D32 !important;
+	color: #FFFFFF !important;
+	border-color: #2E7D32 !important;
+}
+
+.qs-icon-btn {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	background: transparent;
+	color: inherit;
+	border: 1px solid rgba(127, 127, 127, 0.18);
+	opacity: 0.84;
+}
+
+.qs-icon-btn:hover {
+	opacity: 1;
+	background: var(--qs-accent);
+	color: #FFFFFF;
+	border-color: var(--qs-accent);
+	transform: translateY(-1px);
+}
+
+.qs-icon-btn svg,
+.qs-btn svg {
+	flex-shrink: 0;
+	display: block;
+}
+
+/* Smooth CSS Hover Tooltips */
+[data-qs-tip]::after {
+	content: attr(data-qs-tip);
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%) translateY(4px);
+	background: #181A1F;
+	color: #FFFFFF;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 11.5px;
+	font-weight: 500;
+	white-space: nowrap;
+	padding: 5px 9px;
+	border-radius: 6px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+	z-index: 50;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+[data-qs-tip]:hover::after,
+[data-qs-tip]:focus-visible::after {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   INTERACTIVE PNG PREVIEW STUDIO MODAL
+   ========================================================= */
+.qs-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 17, 21, 0.62);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	z-index: 999998;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.qs-modal-backdrop.qs-modal-open {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.qs-modal-dialog {
+	width: 100%;
+	max-width: 800px;
+	max-height: 92vh;
+	background: #FFFFFF;
+	color: #1F2328;
+	border-radius: 18px;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	transform: scale(0.96);
+	transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.qs-modal-backdrop.qs-modal-open .qs-modal-dialog {
+	transform: scale(1);
+}
+
+.qs-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 22px;
+	border-bottom: 1px solid #ECEEF2;
+}
+
+.qs-modal-title {
+	margin: 0;
+	font-size: 15.5px;
+	font-weight: 600;
+	color: #1F2328;
+}
+
+.qs-modal-close {
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	border: none;
+	background: #F3F4F6;
+	color: #4B5563;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	line-height: 1;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.qs-modal-close:hover {
+	background: #E5E7EB;
+	color: #111827;
+}
+
+.qs-modal-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.85fr);
+	gap: 0;
+	overflow-y: auto;
+}
+
+.qs-modal-canvas-wrap {
+	background: #F3F4F6;
+	padding: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 300px;
+}
+
+.qs-modal-canvas-wrap canvas {
+	max-width: 100%;
+	max-height: 52vh;
+	width: auto;
+	height: auto;
+	border-radius: 10px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.qs-modal-controls {
+	padding: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	border-left: 1px solid #ECEEF2;
+}
+
+.qs-control-group-label {
+	display: block;
+	font-size: 11.5px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #6B7280;
+	margin-bottom: 8px;
+}
+
+.qs-pill-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.qs-pill-choice {
+	padding: 6px 11px;
+	border-radius: 8px;
+	border: 1px solid #D1D5DB;
+	background: #FFFFFF;
+	color: #374151;
+	font-size: 12.5px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.qs-pill-choice:hover {
+	border-color: #9CA3AF;
+}
+
+.qs-pill-choice.qs-active {
+	background: #181A1F;
+	color: #FFFFFF;
+	border-color: #181A1F;
+}
+
+.qs-swatch-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.qs-swatch {
+	width: 30px;
+	height: 30px;
+	border-radius: 999px;
+	border: 2px solid rgba(0, 0, 0, 0.14);
+	cursor: pointer;
+	padding: 0;
+	position: relative;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qs-swatch:hover {
+	transform: scale(1.08);
+}
+
+.qs-swatch.qs-active {
+	box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #181A1F;
+}
+
+.qs-modal-actions {
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 8px;
+}
+
+.qs-modal-cta {
+	width: 100%;
+	padding: 11px 16px;
+	border-radius: 10px;
+	border: none;
+	background: #181A1F;
+	color: #FFFFFF;
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: filter 0.15s ease;
+}
+
+.qs-modal-cta:hover {
+	filter: brightness(1.18);
+}
+
+.qs-modal-secondary {
+	width: 100%;
+	padding: 9px 14px;
+	border-radius: 10px;
+	border: 1px solid #D1D5DB;
+	background: #FFFFFF;
+	color: #1F2328;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	transition: background 0.15s ease;
+}
+
+.qs-modal-secondary:hover {
+	background: #F9FAFB;
+}
+
+/* Floating Toast Notification */
+.qs-toast {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%) translateY(16px);
+	background: #181A1F;
+	color: #FFFFFF;
+	padding: 0.65rem 1.15rem;
+	border-radius: 999px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 0.85rem;
+	font-weight: 500;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 999999;
+	transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.qs-toast.qs-toast-visible {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 720px) {
+	blockquote.qs-blockquote,
+	.wp-block-quote.qs-blockquote,
+	.entry-content blockquote.qs-blockquote {
+		padding: 1.5rem 1.35rem 1.1rem !important;
+	}
+	.qs-modal-body {
+		grid-template-columns: 1fr;
+	}
+	.qs-modal-controls {
+		border-left: none;
+		border-top: 1px solid #ECEEF2;
+	}
+	.qs-modal-canvas-wrap {
+		padding: 16px;
+		min-height: 220px;
+	}
+	.qs-modal-canvas-wrap canvas {
+		max-height: 36vh;
+	}
+}
